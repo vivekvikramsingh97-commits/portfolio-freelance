@@ -265,12 +265,9 @@ function homeHTML(){
 
 /* ---------- motion helpers ------------------------------------------------ */
 const GL="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-function scramble(el,dur=850){ if(!el) return; const text=el.dataset.text||el.textContent; if(reduceM){ el.textContent=text; return; }
-  const t0=performance.now();
-  const tick=now=>{ const t=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-t,2), n=Math.floor(e*text.length); let s=text.slice(0,n);
-    for(let i=n;i<text.length;i++){ const c=text[i]; s+=/\s/.test(c)?c:(i<n+3?GL[(Math.random()*GL.length)|0]:" "); }
-    el.textContent=s; if(t<1) requestAnimationFrame(tick); else el.textContent=text; };
-  requestAnimationFrame(tick); }
+function scramble(el,dur=600){ if(!el) return; const text=el.dataset.text||el.textContent; el.textContent=text;
+  if(reduceM||!el.animate) return;
+  el.animate([{opacity:0,transform:"translateY(10px)"},{opacity:1,transform:"none"}],{duration:dur,easing:"cubic-bezier(.2,.7,.2,1)",fill:"backwards"}); }
 
 function draggable(el){
   let on=false,sx=0,sy=0,x=0,y=0;
