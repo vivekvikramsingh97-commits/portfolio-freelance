@@ -75,9 +75,13 @@ const studio=[
   {id:"tempo", name:"Tempo", short:"A workout timer for Android, designed and built end to end.", role:"App · design & build", year:"2026", thumb:"apps/tempo-1.webp", ext:"https://github.com/vivekvikramsingh97-commits/tempo-fitness"},
 ];
 const fromP=p=>({id:p.id, name:p.name.replace(/ · .*/,""), short:p.short||p.lede||"", role:p.cat||"", year:p.year||"—", thumb:thumbOf(p.id), page:true});
+/* visual work leads: a game on the top tab, then identities and print;
+   the last file is the open folder at the front, so Ranbhoomi goes there */
+const BRAND_ORDER=["apocalyptica","spectrum","uvvis","pepsi","pop-the-bubble","clubhouse","deerupt","vidhi","aciar","subtleties-of-crime","ranbhoomi"];
+const brandRank=p=>{ const i=BRAND_ORDER.indexOf(p.id); return i<0?99:i; };
 const DRAWERS=[
-  {key:"A", id:"work", title:"AI & product work", files:P.filter(p=>p.tier<=2).map(fromP)},
-  {key:"B", id:"drawer-b", title:"Brand, print & games", files:P.filter(p=>p.tier===3).map(fromP)},
+  {key:"A", id:"work", title:"Games, brand & print", files:P.filter(p=>p.tier===3).sort((a,b)=>brandRank(a)-brandRank(b)).map(fromP)},
+  {key:"B", id:"drawer-b", title:"AI & product work", files:P.filter(p=>p.tier<=2).map(fromP)},
   {key:"C", id:"drawer-c", title:"Studio & side projects", files:studio},
 ];
 const ALL=[]; DRAWERS.forEach(d=>d.files.forEach((f,i)=>{ f.code=d.key+String(i+1).padStart(2,"0"); f.drawer=d; f.c=COLOR[f.id]||PAL.blue; f.ink=LIGHT.has(f.c)?"#161616":"#fff"; ALL.push(f); }));
@@ -254,7 +258,7 @@ function homeHTML(){
         <nav class="fz-crumb" aria-label="Breadcrumb"><span>${E(CFG.name)}</span><i>/</i><span>Independent product &amp; brand designer</span></nav>
         <h1 class="fz-h1" data-text="Files 01–${String(total).padStart(2,"0")}">Files 01–${String(total).padStart(2,"0")}</h1>
         <div class="g3 fz-intro">
-          <p class="span2">I design AI tools, apps and brands for teams who need them to work for real people. Every project I’ve shipped is filed below. Pick one, or <a href="${href("start")}" data-f="start">start a new file</a>.</p>
+          <p class="span2">I design brands, games, apps and AI tools for teams who need them to work for real people. Every project I’ve shipped is filed below. Pick one, or <a href="${href("start")}" data-f="start">start a new file</a>.</p>
           <dl class="fz-facts"><div><dt>Status</dt><dd><i></i>${E(CFG.available)}</dd></div><div><dt>Based</dt><dd>${E(CFG.location)}</dd></div><div><dt>Clients</dt><dd>Microsoft (contract), The Hackett Group, startups and studios</dd></div><div><dt>Awards</dt><dd>DNA Paris Design Awards, winner 2024</dd></div></dl>
         </div>
       </header>
